@@ -1,6 +1,6 @@
 # Clustarr
 
-**License:** MIT | **Status:** RFC / Planning | **Upstream:** [Seerr](https://github.com)
+**License:** MIT | **Status:** RFC / Planning | **Upstream:** [Seerr](https://github.com/seerr-team/seerr)
 
 
 
@@ -97,4 +97,4 @@ Clustarr is currently a concept and architectural proposal seeking developers to
 
 ## License
 
-Clustarr is open-source software licensed under the **MIT License**. Built upon the work of the [Seerr](https://github.com/seerr-team/seerr)) team.
+Clustarr is open-source software licensed under the **MIT License**. Built upon the work of the [Seerr](https://github.com/seerr-team/seerr) team.
