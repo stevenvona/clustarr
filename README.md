@@ -8,7 +8,7 @@
 
 **Clustarr** is an open-source fork of [Seerr](https://github.com) designed for friend groups and communities who share their self-hosted **Plex** and **Jellyfin** libraries. Instead of forcing every server owner to download and store duplicate copies of the same movies and TV shows, Clustarr connects multiple independent **Sonarr** and **Radarr** instances into a single, load-balanced storage cluster.
 
-> **💬 Looking for Community Feedback (RFC):** Clustarr is currently in the architectural planning phase. Have thoughts on routing logic, quality profiles, or edge cases? Join the conversation in the **Discussions** tab!
+> **🙋‍♂️ Looking for Developers & Maintainers:** I am a self-hosting enthusiast—not a software developer—who came up with this architecture to solve a real problem for my friend group. I’m sharing this proposal to gather community feedback and **connect with developers interested in building or maintaining Clustarr**. I’m happy to help with product design, documentation, and real-world cluster testing!
 
 ---
 
@@ -84,11 +84,13 @@ Self-hosters frequently share Plex or Jellyfin libraries with friends who also r
 
 ---
 
-## 🤝 Contributing & Feedback
+## 🤝 Looking for Contributors & Maintainers
 
-Contributions, architectural suggestions, and edge-case discussions are welcome! 
-1. Check out the **Discussions** tab to weigh in on open RFC questions.
-2. Open an **Issue** if you spot a potential conflict with upstream Seerr, Sonarr, or Radarr APIs.
+Clustarr is currently a **concept and architectural proposal** seeking developers to bring it to life. 
+
+* **Developers:** If you have experience with TypeScript, Next.js, Node.js, or the *arr API ecosystem and want to take the lead on building this fork—or even adopt the idea into an existing project—please jump into the **Discussions** tab!
+* **Self-Hosters:** Have thoughts on routing logic, quality profiles, or edge cases? Share your feedback in **Discussions** so any developer who picks this up has a rock-solid blueprint to work from.
+
 
 ---
 
