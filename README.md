@@ -96,4 +96,4 @@ Clustarr is currently a **concept and architectural proposal** seeking developer
 
 ## License
 
-Clustarr is open-source software licensed under the **MIT License**. Built upon the work of the [Seerr](https://github.com) team.
+Clustarr is open-source software licensed under the **MIT License**. Built upon the work of the [Seerr](https://github.com/seerr-team/seerr)) team.
