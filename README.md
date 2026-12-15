@@ -47,21 +47,22 @@ Turn five isolated 10 TB home servers into a single, unified 50 TB shared media 
 ## The Problem
 
 Self-hosters frequently share Plex or Jellyfin libraries with friends who also run their own media servers. However, existing request managers are built around a single-server model:
-* **Wasted Storage:** Multiple friends accidentally download identical movies and series across separate servers.
-* **Manual Checking:** Users must manually search every friend's server before requesting a title to prevent duplicates.
-* **Uneven Capacity:** One friend's storage pool hits 100% capacity while others still have terabytes of free space available.
+* Wasted Storage: Multiple friends accidentally download identical movies and series across separate servers.
+* Manual Checking: Users must manually search every friend's server before requesting a title to prevent duplicates.
+* Uneven Capacity: One friend's storage pool hits 100% capacity while others still have terabytes of free space available.
+* Storage Prices: Keep users from constantly buying more storage capacity.
 
 ---
 
 ## Planned Features
 
-* **Cluster-Wide Availability Aggregation:** Syncs across all linked Plex, Jellyfin, Sonarr, and Radarr instances. If a movie or episode exists on *any* node, Clustarr marks it as **Available** across the entire cluster and displays which node hosts it.
-* ** Intelligent Request Routing:** Distributes incoming requests automatically using configurable strategies:
-  * **Round-Robin:** Cycles evenly through all active nodes in sequence.
-  * **Free-Space Aware:** Polls `/api/v3/diskspace` across connected nodes and routes new downloads to the server with the most free storage or lowest percentage used.
-* ** Series Affinity:** Detects if a node already hosts earlier seasons of a TV show and automatically routes new season/episode requests to that same server—preventing a single series from splitting across multiple friends' libraries.
-* ** Node Health & Failover:** Monitors node reachability and automatically pauses routing to offline servers until they come back online.
-* ** Node Owner Controls:** Lets individual server owners define minimum free-space cutoffs (e.g., pause requests under 500 GB), map preferred quality profiles, or toggle maintenance mode.
+* Cluster-Wide Availability Aggregation: Syncs across all linked Plex, Jellyfin, Sonarr, and Radarr instances. If a movie or episode exists on *any* node, Clustarr marks it as **Available** across the entire cluster and displays which node hosts it.
+* Intelligent Request Routing: Distributes incoming requests automatically using configurable strategies:
+  * Round-Robin: Cycles evenly through all active nodes in sequence.
+  * Free-Space Aware: Polls `/api/v3/diskspace` across connected nodes and routes new downloads to the server with the most free storage or lowest percentage used.
+* Series Affinity: Detects if a node already hosts earlier seasons of a TV show and automatically routes new season/episode requests to that same server—preventing a single series from splitting across multiple friends' libraries.
+* Node Health & Failover: Monitors node reachability and automatically pauses routing to offline servers until they come back online.
+* Node Owner Controls: Lets individual server owners define minimum free-space cutoffs (e.g., pause requests under 500 GB), map preferred quality profiles, or toggle maintenance mode.
 
 ---
 
@@ -86,10 +87,10 @@ Self-hosters frequently share Plex or Jellyfin libraries with friends who also r
 
 ##  Looking for Contributors & Maintainers
 
-Clustarr is currently a **concept and architectural proposal** seeking developers to bring it to life. 
+Clustarr is currently a concept and architectural proposal seeking developers to bring it to life. 
 
-* **Developers:** If you have experience with TypeScript, Next.js, Node.js, or the *arr API ecosystem and want to take the lead on building this fork—or even adopt the idea into an existing project—please jump into the **Discussions** tab!
-* **Self-Hosters:** Have thoughts on routing logic, quality profiles, or edge cases? Share your feedback in **Discussions** so any developer who picks this up has a rock-solid blueprint to work from.
+* Developers: If you have experience with TypeScript, Next.js, Node.js, or the *arr API ecosystem and want to take the lead on building this fork—or even adopt the idea into an existing project—please jump into the Discussions tab!
+* Self-Hosters: Have thoughts on routing logic, quality profiles, or edge cases? Share your feedback in **Discussions** so any developer who picks this up has a rock-solid blueprint to work from.
 
 
 ---
