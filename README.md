@@ -1,17 +1,46 @@
-Clustarr
+# Clustarr
 
-![License: MIT
-![Status: RFC / Planning
-![Upstream: Seerr
-Distributed Media Request & Storage Orchestration for Self-Hosted Media Clusters.
-Clustarr is an open-source fork of Seerr designed for friend groups and communities who share their self-hosted Plex and Jellyfin libraries. Instead of forcing every server owner to download and store duplicate copies of the same movies and TV shows, Clustarr connects multiple independent Sonarr and Radarr instances into a single, load-balanced storage cluster.
-💬 Looking for Community Feedback (RFC): Clustarr is currently in the architectural planning phase. Have thoughts on routing logic, quality profiles, or edge cases? Join the conversation in the Discussions tab!
+[![License: MIT](https://shields.io)](https://opensource.org)
+[![Status: RFC / Planning](https://shields.io)]()
+[![Upstream: Seerr](https://shields.io)](https://github.com)
 
-🏗️ How It Works
+**Distributed Media Request & Storage Orchestration for Self-Hosted Media Clusters.**
+
+**Clustarr** is an open-source fork of [Seerr](https://github.com) designed for friend groups and communities who share their self-hosted **Plex** and **Jellyfin** libraries. Instead of forcing every server owner to download and store duplicate copies of the same movies and TV shows, Clustarr connects multiple independent **Sonarr** and **Radarr** instances into a single, load-balanced storage cluster.
+
+> **💬 Looking for Community Feedback (RFC):** Clustarr is currently in the architectural planning phase. Have thoughts on routing logic, quality profiles, or edge cases? Join the conversation in the **Discussions** tab!
+
+---
+
+## 🏗️ How It Works
 
 Turn five isolated 10 TB home servers into a single, unified 50 TB shared media library without merging physical hardware or giving up server ownership.
-Show Code
-Download diagram SVG
+
+```text
+                      ┌─────────────────────────┐
+                      │      Friend Group       │
+                      │   (Plex / Jellyfin)     │
+                      └────────────┬────────────┘
+                                   │
+                            Media Requests
+                                   │
+                                   ▼
+                      ┌─────────────────────────┐
+                      │        CLUSTARR         │
+                      │  • Global Availability  │
+                      │  • Smart Load Balancer  │
+                      │  • Series Affinity      │
+                      └────────────┬────────────┘
+                                   │
+            ┌──────────────────────┼──────────────────────┐
+            │ (Tailscale / VPN / Reverse Proxy)           │
+            ▼                      ▼                      ▼
+┌───────────────────────┐ ┌───────────────────────┐ ┌───────────────────────┐
+│     Node 1 (10TB)     │ │     Node 2 (10TB)     │ │     Node 3 (10TB)     │
+│   Sonarr  │  Radarr   │ │   Sonarr  │  Radarr   │ │   Sonarr  │  Radarr   │
+│   Plex / Jellyfin     │ │   Plex / Jellyfin     │ │   Plex / Jellyfin     │
+└───────────────────────┘ └───────────────────────┘ └───────────────────────┘
+
 
 🚨 The Problem
 
