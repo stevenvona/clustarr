@@ -8,11 +8,11 @@
 
 **Clustarr** is an open-source fork of [Seerr](https://github.com) designed for friend groups and communities who share their self-hosted **Plex** and **Jellyfin** libraries. Instead of forcing every server owner to download and store duplicate copies of the same movies and TV shows, Clustarr connects multiple independent **Sonarr** and **Radarr** instances into a single, load-balanced storage cluster.
 
-> **🙋‍♂️ Looking for Developers & Maintainers:** I am a self-hosting enthusiast—not a software developer—who came up with this architecture to solve a real problem for my friend group. I’m sharing this proposal to gather community feedback and **connect with developers interested in building or maintaining Clustarr**. I’m happy to help with product design, documentation, and real-world cluster testing!
+> **Looking for Developers & Maintainers:** I am a self-hosting enthusiast—not a software developer—who came up with this architecture to solve a real problem for my friend group. I’m sharing this proposal to gather community feedback and **connect with developers interested in building or maintaining Clustarr**. I’m happy to help with product design, documentation, and real-world cluster testing!
 
 ---
 
-## 🏗️ How It Works
+## How It Works
 
 Turn five isolated 10 TB home servers into a single, unified 50 TB shared media library without merging physical hardware or giving up server ownership.
 
@@ -44,7 +44,7 @@ Turn five isolated 10 TB home servers into a single, unified 50 TB shared media 
 
 ---
 
-## 🚨 The Problem
+## The Problem
 
 Self-hosters frequently share Plex or Jellyfin libraries with friends who also run their own media servers. However, existing request managers are built around a single-server model:
 * **Wasted Storage:** Multiple friends accidentally download identical movies and series across separate servers.
@@ -53,19 +53,19 @@ Self-hosters frequently share Plex or Jellyfin libraries with friends who also r
 
 ---
 
-## ✨ Planned Features
+## Planned Features
 
-* **🌐 Cluster-Wide Availability Aggregation:** Syncs across all linked Plex, Jellyfin, Sonarr, and Radarr instances. If a movie or episode exists on *any* node, Clustarr marks it as **Available** across the entire cluster and displays which node hosts it.
-* **⚖️ Intelligent Request Routing:** Distributes incoming requests automatically using configurable strategies:
+* **Cluster-Wide Availability Aggregation:** Syncs across all linked Plex, Jellyfin, Sonarr, and Radarr instances. If a movie or episode exists on *any* node, Clustarr marks it as **Available** across the entire cluster and displays which node hosts it.
+* ** Intelligent Request Routing:** Distributes incoming requests automatically using configurable strategies:
   * **Round-Robin:** Cycles evenly through all active nodes in sequence.
   * **Free-Space Aware:** Polls `/api/v3/diskspace` across connected nodes and routes new downloads to the server with the most free storage or lowest percentage used.
-* **📺 Series Affinity:** Detects if a node already hosts earlier seasons of a TV show and automatically routes new season/episode requests to that same server—preventing a single series from splitting across multiple friends' libraries.
-* **🩺 Node Health & Failover:** Monitors node reachability and automatically pauses routing to offline servers until they come back online.
-* **🎛️ Node Owner Controls:** Lets individual server owners define minimum free-space cutoffs (e.g., pause requests under 500 GB), map preferred quality profiles, or toggle maintenance mode.
+* ** Series Affinity:** Detects if a node already hosts earlier seasons of a TV show and automatically routes new season/episode requests to that same server—preventing a single series from splitting across multiple friends' libraries.
+* ** Node Health & Failover:** Monitors node reachability and automatically pauses routing to offline servers until they come back online.
+* ** Node Owner Controls:** Lets individual server owners define minimum free-space cutoffs (e.g., pause requests under 500 GB), map preferred quality profiles, or toggle maintenance mode.
 
 ---
 
-## 🗺️ Roadmap
+##  Roadmap
 
 - [ ] **Phase 1: Foundation & Multi-Node Sync**
   - [ ] Fork upstream Seerr and establish local Docker development workflow
@@ -84,7 +84,7 @@ Self-hosters frequently share Plex or Jellyfin libraries with friends who also r
 
 ---
 
-## 🤝 Looking for Contributors & Maintainers
+##  Looking for Contributors & Maintainers
 
 Clustarr is currently a **concept and architectural proposal** seeking developers to bring it to life. 
 
@@ -94,6 +94,6 @@ Clustarr is currently a **concept and architectural proposal** seeking developer
 
 ---
 
-## 📄 License
+## License
 
 Clustarr is open-source software licensed under the **MIT License**. Built upon the work of the [Seerr](https://github.com) team.
