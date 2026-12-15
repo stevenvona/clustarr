@@ -1,8 +1,7 @@
 # Clustarr
 
-[![License: MIT](https://shields.io)](https://opensource.org)
-[![Status: RFC / Planning](https://shields.io)](#)
-[![Upstream: Seerr](https://shields.io)](https://github.com)
+**License:** MIT | **Status:** RFC / Planning | **Upstream:** [Seerr](https://github.com)
+
 
 
 **Distributed Media Request & Storage Orchestration for Self-Hosted Media Clusters.**
