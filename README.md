@@ -1,2 +1,59 @@
-# clustarr
-Distributed media request &amp; storage orchestration across shared Plex, Jellyfin, Sonarr, and Radarr instances.
+
+Clustarr
+
+![License: MIT
+![Status: RFC / Planning
+![Upstream: Seerr
+Distributed Media Request & Storage Orchestration for Self-Hosted Media Clusters.
+Clustarr is an open-source fork of Seerr designed for friend groups and communities who share their self-hosted Plex and Jellyfin libraries. Instead of forcing every server owner to download and store duplicate copies of the same movies and TV shows, Clustarr connects multiple independent Sonarr and Radarr instances into a single, load-balanced storage cluster.
+💬 Looking for Community Feedback (RFC): Clustarr is currently in the architectural planning phase. Have thoughts on routing logic, quality profiles, or edge cases? Join the conversation in the Discussions tab!
+
+🏗️ How It Works
+
+Turn five isolated 10 TB home servers into a single, unified 50 TB shared media library without merging physical hardware or giving up server ownership.
+Show Code
+Download diagram SVG
+
+🚨 The Problem
+
+Self-hosters frequently share Plex or Jellyfin libraries with friends who also run their own media servers. However, existing request managers are built around a single-server model:
+• Wasted Storage: Multiple friends accidentally download identical movies and series across separate servers.
+• Manual Checking: Users must manually search every friend's server before requesting a title to prevent duplicates.
+• Uneven Capacity: One friend's storage pool hits 100% capacity while others still have terabytes of free space available.
+
+✨ Planned Features
+
+• 🌐 Cluster-Wide Availability Aggregation: Syncs across all linked Plex, Jellyfin, Sonarr, and Radarr instances. If a movie or episode exists on any node, Clustarr marks it as Available across the entire cluster and displays which node hosts it.
+• ⚖️ Intelligent Request Routing: Distributes incoming requests automatically using configurable strategies:
+	• Round-Robin: Cycles evenly through all active nodes in sequence.
+	• Free-Space Aware: Polls /api/v3/diskspace across connected nodes and routes new downloads to the server with the most free storage or lowest percentage used.
+• 📺 Series Affinity: Detects if a node already hosts earlier seasons of a TV show and automatically routes new season/episode requests to that same server—preventing a single series from splitting across multiple friends' libraries.
+• 🩺 Node Health & Failover: Monitors node reachability and automatically pauses routing to offline servers until they come back online.
+• 🎛️ Node Owner Controls: Lets individual server owners define minimum free-space cutoffs (e.g., pause requests under 500 GB), map preferred quality profiles, or toggle maintenance mode.
+
+🗺️ Roadmap
+
+• [ ] Phase 1: Foundation & Multi-Node Sync
+	• [ ] Fork upstream Seerr and establish local Docker development workflow
+	• [ ] Extend configuration schema to link Sonarr, Radarr, Plex, and Jellyfin instances to cluster nodes
+	• [ ] Aggregate library availability across all connected servers
+• [ ] Phase 2: Routing Engine & Affinity
+	• [ ] Implement Round-Robin request dispatcher
+	• [ ] Add Series Affinity routing for multi-season TV shows
+	• [ ] Implement node heartbeat checks and offline failover
+• [ ] Phase 3: Storage Balancing & Cluster UI
+	• [ ] Add Free-Space Aware routing via Sonarr/Radarr disk space APIs
+	• [ ] Build cluster dashboard showing per-node storage metrics and title host badges
+• [ ] Phase 4: Documentation & v1.0 Release
+	• [ ] Publish Tailscale / WireGuard / Reverse Proxy networking guides
+	• [ ] Release official Docker image
+
+🤝 Contributing & Feedback
+
+Contributions, architectural suggestions, and edge-case discussions are welcome!
+1. Check out the Discussions tab to weigh in on open RFC questions.
+2. Open an Issue if you spot a potential conflict with upstream Seerr, Sonarr, or Radarr APIs.
+
+📄 License
+
+Clustarr is open-source software licensed under the MIT License. Built upon the work of the Seerr team.
